@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<title>RAXON — музыка без границ</title>
+<style>
+
+:root{color-scheme:dark;--bg:#000;--panel:#121212;--panel2:#181818;--line:#282828;--muted:#b3b3b3;--white:#fff;--green:#1ed760;--green-hover:#3be477}
+*{box-sizing:border-box}html{background:#000}body{margin:0;background:#000;color:var(--white);font:14px Arial,Helvetica,sans-serif;padding-bottom:154px}
+button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:13px 18px;background:#121212;border-bottom:1px solid #242424}
+.logo{width:35px;height:35px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#000;font-size:22px;font-weight:1000}.brand{font-weight:900;letter-spacing:1px;font-size:19px}.tag{font-size:9px;color:#b3b3b3;letter-spacing:1.2px;margin-top:2px}.spacer{flex:1}.avatar{width:34px;height:34px;border-radius:50%;background:#242424;display:grid;place-items:center}
+main{max-width:1500px;margin:auto;padding:24px 24px 34px;background:linear-gradient(180deg,#202020 0,#121212 280px);min-height:calc(100vh - 60px)}
+.greeting{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:700}.headline{font-size:clamp(28px,4vw,38px);line-height:1.08;letter-spacing:-1.2px;margin:8px 0;font-weight:800}.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.hero{position:relative;overflow:hidden;margin:22px 0 28px;padding:24px;border:0;border-radius:8px;background:linear-gradient(110deg,#1d5b39,#17452d 52%,#121212);min-height:180px}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:5%;top:-60px;background:radial-gradient(circle at 35% 35%,#6af39b,#1ed760 48%,#087b36 75%);opacity:.9}.hero .content{position:relative;z-index:1;max-width:65%}.hero .eyebrow{font-size:10px;letter-spacing:1.5px;color:#d8ffe5}.hero h2{font-size:27px;line-height:1.08;margin:9px 0}.hero p{font-size:13px;color:#e1f7e8;line-height:1.5}
+.btn{background:var(--green);color:#000;border-radius:30px;padding:12px 22px;font-weight:800}.btn:hover{background:var(--green-hover);transform:scale(1.02)}.btn.dark{background:#242424;color:#fff;border:1px solid #ffffff16}.btn.ghost{background:transparent;border:1px solid #777;color:#fff}.btn.small{padding:9px 16px;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head span{font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.chip{white-space:nowrap;background:#242424;border:0;border-radius:30px;padding:9px 15px;font-size:12px;color:#fff}.chip:hover{background:#333}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fff;border:0;border-radius:5px;padding:0 14px;margin:16px 0;color:#111;max-width:650px}.searchbox input{width:100%;padding:15px 0;background:transparent;border:0;outline:0;color:#111}.searchbox input::placeholder{color:#666}
+.track{display:flex;align-items:center;gap:13px;padding:9px 10px;border-radius:5px;border-bottom:1px solid #ffffff08;min-width:0}.track:hover{background:#ffffff12}.cover{width:52px;height:52px;flex:none;border-radius:4px;background:#282828;overflow:hidden;display:grid;place-items:center;font-size:22px;color:#b3b3b3}.cover img{width:100%;height:100%;object-fit:cover}.meta{flex:1;min-width:0}.meta b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{display:block;color:var(--muted);font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-actions{display:flex;align-items:center;gap:4px}.icon{background:transparent;color:#b3b3b3;font-size:19px;padding:8px}.icon:hover,.icon.liked{color:var(--green)}.play-round{width:36px;height:36px;border-radius:50%;background:var(--green);color:#000;font-weight:900}.play-round:hover{transform:scale(1.06)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#181818;border:0;border-radius:7px;padding:14px;text-align:left;min-width:0;transition:background .18s}.card:hover{background:#282828}.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#282828}.card b{display:block;font-size:14px;margin-top:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{display:block;color:var(--muted);font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{border:0;border-radius:7px;padding:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:14px;background:#181818}.notice{font-size:11px;color:#b3b3b3;line-height:1.5;background:#181818;border:0;border-radius:7px;padding:13px;margin:14px 0}
+.bottom{position:fixed;z-index:12;bottom:0;left:0;right:0;background:#000f;backdrop-filter:blur(18px);border-top:1px solid #282828;padding-bottom:env(safe-area-inset-bottom)}.mini{margin:8px 10px 0;background:#282828;border:0;border-radius:5px;padding:7px 10px;display:flex;align-items:center;gap:10px}.mini .cover{width:40px;height:40px;border-radius:3px}.mini .meta b{font-size:12px}.mini .meta small{font-size:10px}
+.tabs{display:flex;justify-content:space-around;padding:9px 4px 8px}.tab{background:transparent;color:#b3b3b3;display:grid;justify-items:center;gap:4px;font-size:10px;min-width:55px}.tab span{font-size:20px}.tab.active{color:#fff}.tab.active span{color:var(--green)}
+.player{position:fixed;inset:0;z-index:30;background:linear-gradient(180deg,#242424,#121212 65%,#000);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 25px calc(24px + env(safe-area-inset-bottom))}.player.open{display:flex}.player-top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between}.bigcover{width:min(78vw,350px);aspect-ratio:1;border-radius:4px;overflow:hidden;background:#282828;box-shadow:0 18px 45px #0008;display:grid;place-items:center;font-size:80px}.bigcover img{width:100%;height:100%;object-fit:cover}.player h2{font-size:23px;margin:25px 0 4px;text-align:center}.player .sub{text-align:center}.seek{width:100%;margin-top:27px;accent-color:var(--green)}.time-row{display:flex;justify-content:space-between;width:100%;font-size:10px;color:#b3b3b3}.controls{display:flex;align-items:center;justify-content:center;gap:38px;margin:23px}.mainplay{width:64px;height:64px;border-radius:50%;background:#fff;color:#000;font-size:24px;font-weight:900}
+dialog{background:#282828;color:#fff;border:0;border-radius:8px;width:calc(100% - 36px);max-width:420px}dialog input{width:100%;padding:12px;background:#121212;color:white;border:1px solid #555;border-radius:4px;margin:10px 0}dialog::backdrop{background:#000b}
+@media(min-width:760px){body{padding:0 0 0 230px}header{padding:13px 28px}main{padding:30px;min-height:calc(100vh - 62px)}.bottom{left:0;right:auto;top:0;bottom:0;width:230px;border-top:0;border-right:1px solid #282828;display:flex;flex-direction:column;padding:20px 12px 14px}.tabs{order:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 0}.tab{display:flex;align-items:center;gap:15px;text-align:left;padding:9px 12px;font-size:13px;font-weight:700}.tab span{font-size:22px;width:24px;text-align:center}.mini{order:2;margin:auto 0 0;width:100%}.cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.hero{min-height:210px;padding:30px}}
+@media(max-width:420px){main{padding:20px 16px 28px}.cards{gap:10px}.card{padding:10px}.hero .content{max-width:76%}.hero:after{right:-70px}}
+
+</style>
+</head>
+<body>
+<header><div class="logo">R</div><div><div class="brand">RAXON</div><div class="tag">MUSIC FOR EVERY MOMENT</div></div><div class="spacer"></div><div class="avatar">✦</div></header>
+<main id="app"></main>
+<div class="bottom">
+ <div class="mini" id="mini" hidden><div class="cover" id="miniCover">♫</div><div class="meta"><b id="miniTitle">Выбери музыку</b><small id="miniArtist">RAXON PLAYER</small></div><button class="icon" id="miniPlay">▶</button><button class="icon" id="openPlayer">⌃</button></div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home"><span>⌂</span>Главная</button>
+  <button class="tab" data-tab="search"><span>⌕</span>Поиск</button>
+  <button class="tab" data-tab="library"><span>▤</span>Коллекция</button>
+  <button class="tab" data-tab="likes"><span>♡</span>Избранное</button>
+  <button class="tab" data-tab="profile"><span>◉</span>Профиль</button>
+ </nav>
+</div>
+<section class="player" id="player">
+ <div class="player-top"><button class="icon" id="closePlayer">⌄</button><button class="icon" id="likeCurrent">♡</button></div>
+ <div class="bigcover" id="bigCover">♫</div><h2 id="playerTitle">RAXON</h2><div class="sub" id="playerArtist">Выбери трек</div>
+ <input class="seek" type="range" id="seek" min="0" max="100" value="0">
+ <div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+ <div class="controls"><button class="icon" id="prev">|◀</button><button class="mainplay" id="toggle">▶</button><button class="icon" id="next">▶|</button></div>
+ <div class="sub" id="sourceLabel">RAXON PLAYER</div>
+</section>
+<dialog id="playlistDialog"><form method="dialog"><h3>Новый плейлист</h3><input id="playlistInput" placeholder="Например, Ночной вайб" maxlength="40"><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn dark" value="cancel">Отмена</button><button class="btn" id="createPlaylist" value="ok">Создать</button></div></form></dialog>
+<audio id="audio" preload="none"></audio>
+<script>
+const $=s=>document.querySelector(s), audio=$('#audio');
+let localTracks=[],remoteTracks=[],likes=JSON.parse(localStorage.getItem('raxon_likes')||'[]'),playlists=JSON.parse(localStorage.getItem('raxon_playlists')||'[]'),covers=JSON.parse(localStorage.getItem('raxon_covers')||'{}');
+let tab='home',current=null,query='',searchTimer=null,searchBusy=false,playlistOpen=null,homeLoaded=false;
+const API='https://discoveryprovider.audius.co/v1';
+function save(){localStorage.setItem('raxon_likes',JSON.stringify(likes));localStorage.setItem('raxon_playlists',JSON.stringify(playlists));localStorage.setItem('raxon_covers',JSON.stringify(covers))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function time(n){if(!isFinite(n))return '0:00';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
+function art(t){return covers[t.id]||t.artwork||''}
+function cover(t,cls=''){return art(t)?`<img class="${cls}" src="${esc(art(t))}" alt="">`:'♫'}
+function trackRow(t){return `<div class="track"><div class="cover">${cover(t)}</div><div class="meta"><b>${esc(t.title)}</b><small>${esc(t.artist)} · ${t.source==='audius'?'Audius':'На устройстве'}</small></div><div class="track-actions"><button class="icon ${likes.includes(t.id)?'liked':''}" data-like="${esc(t.id)}">${likes.includes(t.id)?'♥':'♡'}</button><button class="play-round" data-play="${esc(t.id)}">▶</button></div></div>`}
+function findTrack(id){return [...localTracks,...remoteTracks].find(t=>t.id===id)}
+function playTrack(id){const t=findTrack(id);if(!t)return;current=id;audio.src=t.url;audio.play().catch(()=>{});$('#mini').hidden=false;$('#player').classList.add('open');updatePlayer()}
+function updatePlayer(){const t=findTrack(current);if(!t)return;$('#playerTitle').textContent=t.title;$('#playerArtist').textContent=t.artist;$('#bigCover').innerHTML=cover(t);$('#miniCover').innerHTML=cover(t);$('#miniTitle').textContent=t.title;$('#miniArtist').textContent=t.artist;$('#toggle').textContent=audio.paused?'▶':'Ⅱ';$('#miniPlay').textContent=audio.paused?'▶':'Ⅱ';$('#likeCurrent').textContent=likes.includes(t.id)?'♥':'♡';$('#sourceLabel').textContent=t.source==='audius'?'Открытый каталог Audius':'Локальный файл'}
+function setupMedia(){if(!('mediaSession'in navigator))return;const bind=(a,h)=>{try{navigator.mediaSession.setActionHandler(a,h)}catch(e){}};bind('play',()=>audio.play());bind('pause',()=>audio.pause());bind('previoustrack',prevTrack);bind('nexttrack',nextTrack)}
+function updateMedia(){const t=findTrack(current);if(!t||!('mediaSession'in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album||'RAXON',artwork:art(t)?[{src:art(t),sizes:'512x512'}]:[]});navigator.mediaSession.playbackState=audio.paused?'paused':'playing'}catch(e){}}
+function nextTrack(){const all=[...localTracks,...remoteTracks],i=all.findIndex(t=>t.id===current);if(i>=0&&i<all.length-1)playTrack(all[i+1].id)}
+function prevTrack(){const all=[...localTracks,...remoteTracks],i=all.findIndex(t=>t.id===current);if(i>0)playTrack(all[i-1].id)}
+function filePicker(){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.multiple=true;i.onchange=()=>{[...i.files].filter(f=>f.type.startsWith('audio/')).forEach(f=>{if(!localTracks.some(t=>t.name===f.name&&t.size===f.size))localTracks.push({id:'local-'+crypto.randomUUID(),title:f.name.replace(/\.[^.]+$/,''),artist:'Локальный файл',name:f.name,size:f.size,url:URL.createObjectURL(f),source:'local'})});render()};i.click()}
+let searchRequest=0;
+function updateSearchResults(){
+ const box=$('#searchResults'),heading=$('#searchHeading'),count=$('#searchCount');
+ if(!box)return;
+ if(heading)heading.textContent=query?'Результаты поиска':'Попробуй поискать';
+ if(count)count.textContent=searchBusy?'ИЩЕМ…':(remoteTracks.length+' ТРЕКОВ');
+ box.innerHTML=searchBusy?'<div class="empty">Ищем музыку…</div>':window.searchError?`<div class="empty">${esc(window.searchError)}</div>`:remoteTracks.length?remoteTracks.map(trackRow).join(''):'<div class="empty">Введи название песни или имя исполнителя.<br>Обложки и данные добавятся автоматически из каталога.</div>';
+ box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playTrack(b.dataset.play));
+ box.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const id=b.dataset.like;likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];save();updateSearchResults();updatePlayer()});
+}
+async function searchRemote(q){
+ const request=++searchRequest;
+ if(!q.trim()){remoteTracks=[];window.searchError='';searchBusy=false;updateSearchResults();return}
+ searchBusy=true;window.searchError='';updateSearchResults();
+ try{
+  const u=API+'/tracks/search?query='+encodeURIComponent(q)+'&limit=50';
+  const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();if(request!==searchRequest)return;
+  remoteTracks=(j.data||[]).filter(t=>t.is_streamable!==false).map(t=>({id:'au-'+t.id,title:t.title||'Без названия',artist:t.user?.name||'Неизвестный исполнитель',album:t.album_name||'',artwork:t.artwork?.['480x480']||t.artwork?.['150x150']||t.user?.profile_picture?.['480x480']||'',url:API+'/tracks/'+encodeURIComponent(t.id)+'/stream',source:'audius',duration:t.duration,permalink:t.permalink}));
+ }catch(e){if(request!==searchRequest)return;remoteTracks=[];window.searchError='Не удалось связаться с музыкальным каталогом. Проверь интернет и попробуй ещё раз.'}
+ finally{if(request===searchRequest){searchBusy=false;updateSearchResults()}}
+}
+function setQuery(q){
+ query=q;clearTimeout(searchTimer);
+ if($('#searchInput')&&$('#searchInput').value!==q)$('#searchInput').value=q;
+ searchTimer=setTimeout(()=>searchRemote(q),500);
+ if(!q.trim()){remoteTracks=[];window.searchError='';updateSearchResults()}
+}
+function render(){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ let html='';
+ if(tab==='home'){
+  html=`<div class="greeting">СЛУШАЙ ТО, ЧТО ТЕБЕ НРАВИТСЯ</div><h1 class="headline">Хорошая музыка.<br>Всегда под рукой.</h1><p class="sub">Музыка для любого настроения и момента.</p>
+  <div class="hero"><div class="content"><div class="eyebrow">СЛУШАЙ СЕЙЧАС</div><h2>Найди свой следующий<br>любимый трек.</h2><p>Ищи музыку по названию или исполнителю в открытом каталоге.</p><button class="btn" id="heroSearch">Найти музыку　↗</button></div></div>
+  <div class="section-head"><h2>Быстрый доступ</h2><span>ТВОЯ КОЛЛЕКЦИЯ</span></div><div class="cards"><button class="card" data-go="likes"><div style="font-size:28px;color:#c4b5fd">♥</div><b>Избранное</b><small>${likes.length} треков</small></button><button class="card" data-go="library"><div style="font-size:28px;color:#c4b5fd">▤</div><b>Моя музыка</b><small>${localTracks.length} файлов</small></button></div>
+  <div class="section-head"><h2>Начни с поиска</h2><span>ОТКРЫТАЯ МУЗЫКА</span></div><div class="notice">RAXON подключает каталог Audius: независимые артисты, обложки и доступные для стриминга треки.</div>`;
+ }else if(tab==='search'){
+  html=`<div class="greeting">НАЙДИ СВОЙ ЗВУК</div><h1 class="headline">Поиск</h1><div class="searchbox"><span>⌕</span><input id="searchInput" value="${esc(query)}" placeholder="Трек, артист или настроение..." autocomplete="off"></div><div class="chips"><button class="chip" data-q="electronic">Электроника</button><button class="chip" data-q="hip hop">Hip-hop</button><button class="chip" data-q="ambient">Ambient</button><button class="chip" data-q="house">House</button><button class="chip" data-q="rock">Rock</button></div>
+  <div class="section-head"><h2 id="searchHeading">${query?'Результаты поиска':'Попробуй поискать'}</h2><span id="searchCount">${searchBusy?'ИЩЕМ…':remoteTracks.length+' ТРЕКОВ'}</span></div>
+  <div id="searchResults">${searchBusy?'<div class="empty">Ищем музыку…</div>':window.searchError?`<div class="empty">${esc(window.searchError)}</div>`:remoteTracks.length?remoteTracks.map(trackRow).join(''):'<div class="empty">Введи название песни или имя исполнителя.<br>Обложки и данные добавятся автоматически из каталога.</div>'}</div>
+  <div class="notice">Каталог: Audius. Доступность отдельных композиций зависит от автора и региона.</div>`;
+ }else if(tab==='library'){
+  html=`<div class="greeting">ТВОИ ТРЕКИ И ПОДБОРКИ</div><h1 class="headline">Коллекция</h1><button class="btn dark" id="addLocal" style="width:100%">＋ Добавить MP3 с телефона</button><div class="section-head"><h2>Плейлисты</h2><button class="btn small ghost" id="newPlaylist">＋ Создать</button></div>${playlists.length?playlists.map((p,i)=>`<button class="card" style="width:100%;margin-bottom:8px" data-playlist="${i}"><b>${esc(p.name)}</b><small>${p.trackIds.length} треков</small></button>`).join(''):'<div class="empty">Создай первый плейлист.</div>'}<div class="section-head"><h2>Файлы с устройства</h2><span>${localTracks.length}</span></div>${localTracks.length?localTracks.map(trackRow).join(''):'<div class="empty">Здесь будут твои MP3 и другие аудиофайлы.</div>'}`;
+ }else if(tab==='likes'){
+  const liked=[...localTracks,...remoteTracks].filter(t=>likes.includes(t.id));
+  html=`<div class="greeting">СОХРАНЁННОЕ</div><h1 class="headline">Избранное</h1><p class="sub">${likes.length} сохранённых треков</p>${liked.length?liked.map(trackRow).join(''):'<div class="empty">Нажимай ♡ возле песен, чтобы сохранять их здесь.<br>Избранное с онлайн-каталога хранится в этом браузере.</div>'}`;
+ }else{
+  html=`<div class="greeting">ТВОЙ ПРОФИЛЬ</div><h1 class="headline">RAXON USER</h1><div class="hero"><div class="content"><div class="eyebrow">RAXON MEMBERSHIP</div><h2>Музыка —<br>это твоя история.</h2><p>Твой личный музыкальный мир.</p></div></div><div class="notice"><b>RAXON 0.4 · дизайн и онлайн-поиск</b><br>Онлайн-каталог предоставлен Audius. Локальные файлы доступны только на этом устройстве и в текущей сессии браузера.</div><button class="btn dark" id="addLocalProfile" style="width:100%">＋ Добавить музыку с телефона</button>`;
+ }
+ if(playlistOpen!==null){const p=playlists[playlistOpen];html=`<button class="icon" id="backLibrary">← Назад</button><h1 class="headline">${esc(p?.name||'Плейлист')}</h1>${[...localTracks,...remoteTracks].filter(t=>p?.trackIds.includes(t.id)).map(trackRow).join('')||'<div class="empty">В плейлисте пока нет треков.</div>'}`}
+ $('#app').innerHTML=html;
+ $('#heroSearch')?.addEventListener('click',()=>{tab='search';render();$('#searchInput')?.focus()});
+ $('#searchInput')?.addEventListener('input',e=>setQuery(e.target.value));
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{tab='search';setQuery(b.dataset.q)});
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;render()});
+ $('#addLocal')?.addEventListener('click',filePicker);$('#addLocalProfile')?.addEventListener('click',filePicker);
+ $('#newPlaylist')?.addEventListener('click',()=>$('#playlistDialog').showModal());
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playTrack(b.dataset.play));
+ document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const id=b.dataset.like;likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];save();render();updatePlayer()});
+ document.querySelectorAll('[data-playlist]').forEach(b=>b.onclick=()=>{playlistOpen=+b.dataset.playlist;render()});
+ $('#backLibrary')?.addEventListener('click',()=>{playlistOpen=null;render()});
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;playlistOpen=null;if(tab!=='search')query='';render()});
+}
+$('#createPlaylist').onclick=e=>{e.preventDefault();const n=$('#playlistInput').value.trim();if(n){playlists.push({name:n,trackIds:[]});save();$('#playlistDialog').close();$('#playlistInput').value='';render()}};
+$('#miniPlay').onclick=()=>{if(audio.paused)audio.play();else audio.pause()};
+$('#openPlayer').onclick=()=>$('#player').classList.add('open');$('#closePlayer').onclick=()=>$('#player').classList.remove('open');
+$('#toggle').onclick=()=>audio.paused?audio.play():audio.pause();$('#prev').onclick=prevTrack;$('#next').onclick=nextTrack;
+$('#likeCurrent').onclick=()=>{if(!current)return;likes=likes.includes(current)?likes.filter(x=>x!==current):[...likes,current];save();updatePlayer()};
+$('#seek').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100};
+audio.onplay=()=>{updatePlayer();updateMedia()};audio.onpause=()=>{updatePlayer();updateMedia()};audio.ontimeupdate=()=>{if(audio.duration){$('#seek').value=audio.currentTime/audio.duration*100;$('#elapsed').textContent=time(audio.currentTime);$('#duration').textContent=time(audio.duration)}};
+audio.onended=nextTrack;audio.onerror=()=>{if(current&&findTrack(current)?.source==='audius')alert('Этот трек сейчас недоступен для воспроизведения. Попробуй другой.')}
+setupMedia();render();
+</script>
+</body></html>
