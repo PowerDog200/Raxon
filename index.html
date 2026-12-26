@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>RAXON — Music</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#171717;--panel2:#202020;--muted:#929292;--line:#292929;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:160px}
+button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#080808ed;backdrop-filter:blur(14px);padding:14px 18px;border-bottom:1px solid #171717;display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:12px;background:#202020;display:grid;place-items:center;font-size:27px;font-weight:900}
+.brand{font-size:21px;font-weight:900;letter-spacing:2px}.tag{font-size:9px;color:var(--muted);letter-spacing:1.5px}.spacer{flex:1}
+.pill{font-size:10px;color:#aaa;border:1px solid #333;border-radius:30px;padding:6px 10px}
+main{padding:18px;max-width:720px;margin:auto}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:2px}
+h1{font-size:34px;line-height:1.08;margin:8px 0 6px;letter-spacing:-1px}h2{font-size:20px;margin:24px 0 12px}
+.sub{color:var(--muted);font-size:13px}
+.hero{padding:22px;border-radius:22px;background:linear-gradient(135deg,#242424,#101010 60%,#1b1b1b);margin:14px 0 22px}
+.hero strong{font-size:22px}.hero p{color:#aaa;font-size:13px;margin:7px 0 14px}
+.btn{background:#f1f1f1;color:#090909;padding:12px 16px;border-radius:13px;font-weight:750}
+.btn.secondary{background:#242424;color:#eee;border:1px solid #333}
+.btn.small{padding:9px 12px;font-size:13px}
+.search{width:100%;background:#171717;border:1px solid #303030;color:white;border-radius:14px;padding:14px;margin:8px 0 14px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:var(--panel);border:1px solid #252525;border-radius:17px;padding:14px;min-height:112px;text-align:left}
+.tile .emoji{font-size:28px;display:block;margin-bottom:10px}.tile b{display:block}.tile small{color:var(--muted)}
+.track{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #1d1d1d}
+.cover{width:49px;height:49px;flex:none;border-radius:11px;background:linear-gradient(145deg,#343434,#141414);display:grid;place-items:center;font-size:23px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}.bigcover img{width:100%;height:100%;object-fit:cover;border-radius:25px;display:block}#miniCover img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block}.meta{min-width:0;flex:1}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.meta small{color:var(--muted)}
+.iconbtn{background:transparent;color:#aaa;padding:8px;font-size:19px}.iconbtn.active{color:white}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#101010f5;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.tab{background:none;color:#777;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:54px}.tab span{font-size:19px}.tab.active{color:white}
+.mini{position:fixed;bottom:65px;left:10px;right:10px;z-index:7;background:#202020;border:1px solid #343434;border-radius:15px;padding:9px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px #0009}
+.mini .meta b{font-size:13px}.mini button{background:none;font-size:20px;padding:5px}
+.player{position:fixed;inset:0;z-index:20;background:#090909;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;justify-content:center}
+.player.open{display:flex}.player .bigcover{width:min(78vw,360px);aspect-ratio:1;border-radius:25px;background:linear-gradient(145deg,#393939,#121212);display:grid;place-items:center;font-size:90px;box-shadow:0 25px 60px #000}
+.player h2{margin:28px 0 4px;font-size:24px}.player .sub{margin-bottom:20px}
+input[type=range]{width:100%;accent-color:white}
+.controls{display:flex;align-items:center;justify-content:center;gap:34px;margin:20px}
+.play{width:65px;height:65px;border-radius:50%;background:white;color:#080808;font-size:25px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#141414;border-radius:16px;font-size:13px}
+dialog{background:#171717;color:white;border:1px solid #444;border-radius:20px;width:calc(100% - 36px);max-width:420px}
+dialog input{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;border-radius:10px;margin:10px 0}
+dialog::backdrop{background:#000b}
+footer{color:#666;text-align:center;font-size:10px;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="logo">R</div><div><div class="brand">RAXON</div><div class="tag">MUSIC WITHOUT LIMITS</div></div><div class="spacer"></div><span class="pill">PLAYER 0.3</span></header>
+<main id="app"></main>
+<div class="mini" id="mini" hidden><div class="cover" id="miniCover">🎵</div><div class="meta"><b id="miniTitle">Нет трека</b><small id="miniArtist">Добавь музыку с телефона</small></div><button id="miniPlay">▶</button><button id="openPlayer">⌃</button></div>
+<nav class="tabs">
+<button class="tab active" data-tab="home"><span>⌂</span>Главная</button>
+<button class="tab" data-tab="search"><span>⌕</span>Поиск</button>
+<button class="tab" data-tab="library"><span>▤</span>Моя музыка</button>
+<button class="tab" data-tab="likes"><span>♡</span>Избранное</button>
+<button class="tab" data-tab="profile"><span>◉</span>Профиль</button>
+</nav>
+<section class="player" id="player">
+<button class="iconbtn" id="closePlayer" style="align-self:flex-start;font-size:25px">⌄</button>
+<div class="bigcover" id="bigCover">🎵</div><h2 id="playerTitle">RAXON</h2><div class="sub" id="playerArtist">Выбери трек</div>
+<input type="range" id="seek" min="0" max="100" value="0">
+<div class="row between" style="width:100%;font-size:11px;color:#888"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<div class="controls"><button class="iconbtn" id="prev">|◀</button><button class="play" id="toggle">▶</button><button class="iconbtn" id="next">▶|</button></div>
+<div class="row between" style="width:100%"><button class="iconbtn" id="likeCurrent">♡ В избранное</button><button class="iconbtn" id="lyricsBtn">ТЕКСТ</button></div>
+<div id="lyrics" class="sub" style="display:none;text-align:center;margin-top:14px">Тексты песен появятся после подключения каталога с лицензированными текстами.</div>
+</section>
+<dialog id="playlistDialog"><form method="dialog"><h3>Новый плейлист</h3><input id="playlistInput" placeholder="Например, Ночной вайб" maxlength="40"><div class="row between"><button class="btn secondary" value="cancel">Отмена</button><button class="btn" id="createPlaylist" value="ok">Создать</button></div></form></dialog>
+<audio id="audio"></audio>
+<script>
+const $=s=>document.querySelector(s);
+const audio=$('#audio');
+let tracks=[],likes=JSON.parse(localStorage.getItem('raxon_likes')||'[]'),playlists=JSON.parse(localStorage.getItem('raxon_playlists')||'[]'),covers=JSON.parse(localStorage.getItem('raxon_covers')||'{}'),activeTab='home',current=-1,query='',activePlaylist=null;
+function save(){localStorage.setItem('raxon_likes',JSON.stringify(likes));localStorage.setItem('raxon_playlists',JSON.stringify(playlists));localStorage.setItem('raxon_covers',JSON.stringify(covers))}
+function coverMarkup(t,extra=''){return covers[t.id]?`<img class="${extra}" src="${covers[t.id]}" alt="Обложка">`:(t.emoji||'🎵')}
+function chooseCover(id){let input=document.createElement('input');input.type='file';input.accept='image/*';input.onchange=()=>{let file=input.files&&input.files[0];if(!file)return;if(file.size>4*1024*1024){alert('Выбери картинку размером до 4 МБ.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas');let max=700,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);covers[id]=canvas.toDataURL('image/jpeg',0.78);try{save();render();if(current>=0&&tracks[current].id===id)updatePlayer()}catch(e){delete covers[id];alert('Не удалось сохранить обложку: в браузере закончилось место. Попробуй картинку поменьше.')}};img.src=reader.result};reader.readAsDataURL(file)};input.click()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function time(n){if(!isFinite(n))return '0:00';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
+function addFiles(list){[...list].filter(f=>f.type.startsWith('audio/')).forEach(f=>{if(tracks.some(t=>t.fileName===f.name&&t.size===f.size))return;tracks.push({id:crypto.randomUUID(),title:f.name.replace(/\.[^.]+$/,''),artist:'Локальный файл',fileName:f.name,size:f.size,url:URL.createObjectURL(f),emoji:'🎵'})});render()}
+function filePicker(){let i=document.createElement('input');i.type='file';i.accept='audio/*';i.multiple=true;i.onchange=()=>addFiles(i.files);i.click()}
+function trackRow(t){return `<div class="track"><div class="cover">${coverMarkup(t)}</div><div class="meta" data-play="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div><button class="iconbtn ${likes.includes(t.id)?'active':''}" data-like="${t.id}">${likes.includes(t.id)?'♥':'♡'}</button><button class="iconbtn" title="Изменить обложку" data-cover="${t.id}">▧</button><button class="iconbtn" data-more="${t.id}">⋯</button></div>`}
+function play(id){let i=tracks.findIndex(t=>t.id===id);if(i<0)return;current=i;audio.src=tracks[i].url;audio.play().catch(()=>{});updatePlayer();$('#mini').hidden=false;$('#player').classList.add('open')}
+function updateMediaSession(){
+ if(!('mediaSession' in navigator) || current<0 || !tracks[current])return;
+ const t=tracks[current];
+ const art=covers[t.id]||'';
+ try{
+  navigator.mediaSession.metadata=new MediaMetadata({
+   title:t.title,artist:t.artist||'RAXON',album:'RAXON',
+   artwork:art?[{src:art,sizes:'512x512',type:'image/jpeg'}]:[]
+  });
+  navigator.mediaSession.playbackState=audio.paused?'paused':'playing';
+ }catch(e){}
+}
+function updatePlayer(){let t=tracks[current];if(!t)return;$('#playerTitle').textContent=t.title;$('#playerArtist').textContent=t.artist;updateMediaSession();$('#miniTitle').textContent=t.title;$('#miniArtist').textContent=t.artist;$('#miniCover').innerHTML=coverMarkup(t);$('#bigCover').innerHTML=coverMarkup(t);$('#toggle').textContent=audio.paused?'▶':'Ⅱ';$('#miniPlay').textContent=audio.paused?'▶':'Ⅱ';$('#likeCurrent').textContent=likes.includes(t.id)?'♥ В избранном':'♡ В избранное'}
+function setupMediaSession(){
+ if(!('mediaSession' in navigator))return;
+ const bind=(action,handler)=>{try{navigator.mediaSession.setActionHandler(action,handler)}catch(e){}};
+ bind('play',()=>audio.play().catch(()=>{}));
+ bind('pause',()=>audio.pause());
+ bind('previoustrack',()=>{if(current>0)play(tracks[current-1].id)});
+ bind('nexttrack',()=>{if(current<tracks.length-1)play(tracks[current+1].id)});
+ bind('seekbackward',details=>{audio.currentTime=Math.max(0,audio.currentTime-(details.seekOffset||10))});
+ bind('seekforward',details=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+(details.seekOffset||10))});
+ bind('seekto',details=>{if(details.seekTime!=null)audio.currentTime=details.seekTime});
+}
+setupMediaSession();
+function render(){
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
+let list=tracks.filter(t=>(!query||(`${t.title} ${t.artist}`).toLowerCase().includes(query.toLowerCase()))&&(activeTab!=='likes'||likes.includes(t.id))&&(!activePlaylist||activePlaylist.trackIds.includes(t.id)));
+let html='';
+if(activeTab==='home')html=`<div class="eyebrow">ТВОЯ МУЗЫКА</div><h1>Почувствуй<br>этот момент.</h1><p class="sub">Твоя музыка. Твои правила.</p><div class="hero"><strong>Добро пожаловать в RAXON</strong><p>Добавь аудиофайлы с телефона и собери свою библиотеку.</p><button class="btn" id="addHero">＋ Добавить музыку</button></div><h2>Быстрый доступ</h2><div class="grid"><button class="tile" data-goto="likes"><span class="emoji">♥</span><b>Избранное</b><small>${likes.length} треков</small></button><button class="tile" data-goto="library"><span class="emoji">▤</span><b>Моя музыка</b><small>${tracks.length} треков</small></button></div><h2>Недавно добавленные</h2>`;
+if(activeTab==='search')html=`<h1>Поиск</h1><input class="search" id="searchInput" placeholder="Найти трек..." value="${esc(query)}"><p class="sub">Поиск по твоей библиотеке</p>`;
+if(activeTab==='library')html=`<div class="row between"><h1>Моя музыка</h1><button class="btn small" id="newPlaylist">＋ Плейлист</button></div><button class="btn secondary" id="addMusic" style="width:100%">＋ Добавить аудиофайлы с телефона</button><h2>Плейлисты</h2>${playlists.length?playlists.map((p,i)=>`<button class="tile" style="width:100%;margin-bottom:8px" data-playlist="${i}">▤　<b>${esc(p.name)}</b><small>${p.trackIds.length} треков</small></button>`).join(''):'<div class="empty">Пока нет плейлистов. Создай первый.</div>'}<h2>Все треки</h2><p class="sub">Нажми значок ▧ рядом с песней, чтобы выбрать обложку из галереи.</p>`;
+if(activeTab==='likes')html=`<div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h1>Избранное</h1><p class="sub">${likes.length} сохранённых треков</p>`;
+if(activeTab==='profile')html=`<div class="eyebrow">ТВОЙ АККАУНТ</div><h1>Профиль</h1><div class="hero"><div style="font-size:42px">◉</div><strong>RAXON USER</strong><p>Музыка — часть тебя.</p></div><div class="tile" style="width:100%"><b>RAXON Premium</b><p class="sub">Следующий этап: онлайн-каталог и полноценная установка PWA.</p><span class="pill">СКОРО</span></div><h2>О приложении</h2><p class="sub">RAXON 0.3 · локальный плеер с управлением на экране блокировки (если поддерживается браузером). Файлы остаются на твоём устройстве.</p><button class="btn secondary" id="backup">Экспорт списка библиотеки</button>`;
+if(activePlaylist){let p=activePlaylist;html=`<button class="iconbtn" id="backLibrary">← Назад</button><h1>${esc(p.name)}</h1><p class="sub">Твой плейлист</p>`+tracks.filter(t=>p.trackIds.includes(t.id)).map(trackRow).join('')}
+else if(['home','search','library','likes'].includes(activeTab)){if(activeTab==='home'||activeTab==='search'||activeTab==='library'||activeTab==='likes')html+=list.length?list.map(trackRow).join(''):'<div class="empty">Здесь пока пусто.<br>Нажми «Добавить музыку», чтобы выбрать MP3 с телефона.</div>'}
+$('#app').innerHTML=html;
+$('#addHero')?.addEventListener('click',filePicker);$('#addMusic')?.addEventListener('click',filePicker);
+$('#newPlaylist')?.addEventListener('click',()=>$('#playlistDialog').showModal());
+$('#searchInput')?.addEventListener('input',e=>{query=e.target.value;let pos=e.target.selectionStart;render();let el=$('#searchInput');el.focus();el.setSelectionRange(pos,pos)});
+$('#backLibrary')?.addEventListener('click',()=>{activePlaylist=null;render()});
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.goto;render()});
+document.querySelectorAll('[data-playlist]').forEach(b=>b.onclick=()=>{activePlaylist=playlists[+b.dataset.playlist];render()});
+document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{let id=b.dataset.like;likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];save();render();if(current>=0)updatePlayer()});
+document.querySelectorAll('[data-cover]').forEach(b=>b.onclick=()=>chooseCover(b.dataset.cover));
+document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{let t=tracks.find(x=>x.id===b.dataset.more);let menu=prompt('Добавить в плейлист:\\n'+playlists.map((p,i)=>(i+1)+'. '+p.name).join('\\n')+'\\n\\nВведи номер плейлиста');let i=Number(menu)-1;if(playlists[i]){if(!playlists[i].trackIds.includes(t.id))playlists[i].trackIds.push(t.id);save();alert('Добавлено!')}});
+}
+$('#createPlaylist').onclick=e=>{e.preventDefault();let name=$('#playlistInput').value.trim();if(name){playlists.push({name,trackIds:[]});save();$('#playlistDialog').close();$('#playlistInput').value='';render()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;query='';activePlaylist=null;render()});
+$('#miniPlay').onclick=()=>{if(current<0)return;if(audio.paused)audio.play();else audio.pause();updatePlayer()};
+$('#openPlayer').onclick=()=>$('#player').classList.add('open');$('#closePlayer').onclick=()=>$('#player').classList.remove('open');
+$('#toggle').onclick=()=>{if(current<0)return;if(audio.paused)audio.play();else audio.pause();updatePlayer()};
+$('#prev').onclick=()=>{if(current>0)play(tracks[current-1].id)};
+$('#next').onclick=()=>{if(current<tracks.length-1)play(tracks[current+1].id)};
+$('#likeCurrent').onclick=()=>{if(current<0)return;let id=tracks[current].id;likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];save();updatePlayer();render()};
+$('#lyricsBtn').onclick=()=>$('#lyrics').style.display=$('#lyrics').style.display==='none'?'block':'none';
+audio.onplay=()=>{updatePlayer();updateMediaSession()};audio.onpause=()=>{updatePlayer();updateMediaSession()};audio.ontimeupdate=()=>{if(audio.duration){$('#seek').value=audio.currentTime/audio.duration*100;$('#elapsed').textContent=time(audio.currentTime);$('#duration').textContent=time(audio.duration)}};
+$('#seek').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100};
+audio.onended=()=>{if(current<tracks.length-1)play(tracks[current+1].id);else updatePlayer()};
+$('#backup').onclick=()=>{let data=JSON.stringify({tracks:tracks.map(({title,artist,fileName,size})=>({title,artist,fileName,size})),likes,playlists},null,2);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='raxon-library-backup.json';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script>
+</body></html>
